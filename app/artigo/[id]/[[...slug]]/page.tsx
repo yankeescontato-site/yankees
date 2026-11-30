@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound, permanentRedirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 import ArtigoCard from "@/components/ArtigoCard";
 import { Seta, Whats } from "@/components/Icones";
 import { artigos, buscarArtigo, dataArtigo, recentes, urlArtigo } from "@/lib/artigos";
@@ -12,7 +12,8 @@ type Props = { params: Promise<{ id: string; slug?: string[] }> };
 const jsonSeguro = (v: unknown) => JSON.stringify(v).replace(/</g, "\\u003c");
 
 // Mesmos endereços do site antigo: /artigo/560/titulo e também /artigo/560 (que redireciona).
-export const dynamicParams = false;
+// dynamicParams ligado: slug antigo diferente do atual vira 301; artigo que não existe mais vai para o /blog.
+export const dynamicParams = true;
 export function generateStaticParams() {
   return artigos.flatMap((a) => [{ id: a.id, slug: [a.slug] }, { id: a.id, slug: [] }]);
 }
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PaginaArtigo({ params }: Props) {
   const { id, slug } = await params;
   const a = buscarArtigo(id);
-  if (!a) notFound();
+  if (!a) permanentRedirect("/blog");
   if (slug?.[0] !== a.slug) permanentRedirect(urlArtigo(a));
 
   const meta = [a.categoria, dataArtigo(a.data)].filter(Boolean).join(" · ");

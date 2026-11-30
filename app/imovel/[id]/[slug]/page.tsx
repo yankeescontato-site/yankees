@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound, permanentRedirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 import Card from "@/components/Card";
 import Galeria, { BotaoGaleria } from "@/components/Galeria";
 import { Seta, Whats } from "@/components/Icones";
@@ -11,7 +11,9 @@ type Props = { params: Promise<{ id: string; slug: string }> };
 // JSON dentro de <script>: escapa "<" para que um "</script>" vindo dos dados não feche o bloco.
 const jsonSeguro = (v: unknown) => JSON.stringify(v).replace(/</g, "\\u003c");
 
-export const dynamicParams = false;
+// dynamicParams ligado: o slug antigo (ex.: /imovel/187890/windsor-towers-residence) chega até a
+// página e vira 301 para o endereço atual, em vez de 404. Imóvel que saiu do site vai para a home.
+export const dynamicParams = true;
 export function generateStaticParams() {
   return imoveis.map((i) => ({ id: i.id, slug: i.slug }));
 }
@@ -31,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PaginaImovel({ params }: Props) {
   const { id, slug } = await params;
   const i = buscarImovel(id);
-  if (!i) notFound();
+  if (!i) permanentRedirect("/");
   if (i.slug !== slug) permanentRedirect(urlImovel(i));
 
   const nome = tituloBonito(i.titulo);

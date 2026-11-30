@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { Suspense } from "react";
 import Listagem from "@/components/Listagem";
 import { STATUS, imoveis, porStatus, resumo, type Imovel, type Status } from "@/lib/imoveis";
@@ -28,7 +28,25 @@ function pagina(slug: string): Pagina | null {
   return null;
 }
 
-export const dynamicParams = false;
+// Endereços do site antigo que não existem mais aqui (sitemap da OAWEB):
+// /imoveis-<cidade>-sc para ~450 cidades de SC e /apartamentos-<tipo>-<n>-dormitorios.
+const ROTA_TIPO: Record<string, string> = {
+  venda: STATUS.pronto.rota,
+  lancamento: STATUS.lancamento.rota,
+  "pre-lancamento": STATUS["pre-lancamento"].rota,
+  aluguel: STATUS.aluguel.rota,
+};
+
+function redirecionamentoAntigo(slug: string): string | null {
+  const dorm = slug.match(/^apartamentos-(venda|lancamento|pre-lancamento|aluguel)-(\d+)-dormitorios$/);
+  if (dorm) return `${ROTA_TIPO[dorm[1]]}?quartos=${dorm[2]}`;
+  if (/^imoveis-[a-z0-9-]+-sc$/.test(slug)) return "/";
+  if (slug === "links") return "/";
+  return null;
+}
+
+// dynamicParams ligado só para os endereços antigos acima virarem 301; o resto continua 404.
+export const dynamicParams = true;
 export function generateStaticParams() {
   return [...Object.values(STATUS).map((s) => s.rota.slice(1)), ...Object.keys(CIDADES)].map((categoria) => ({ categoria }));
 }
@@ -41,7 +59,11 @@ export async function generateMetadata({ params }: { params: Promise<{ categoria
 export default async function Categoria({ params }: { params: Promise<{ categoria: string }> }) {
   const { categoria } = await params;
   const p = pagina(categoria);
-  if (!p) notFound();
+  if (!p) {
+    const destino = redirecionamentoAntigo(categoria);
+    if (destino) permanentRedirect(destino);
+    notFound();
+  }
 
   return (
     <>
