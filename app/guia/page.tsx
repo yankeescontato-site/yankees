@@ -14,10 +14,12 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+// Tópicos do Manual do Investidor de Imóveis (public/guia/como-investir.pdf).
 const ITENS = [
-  "Onde o metro quadrado mais valoriza na região",
-  "Planta, lançamento ou pronto: quando vale cada um",
-  "Os custos de comprar que pouca gente coloca na conta",
+  "Como escolher a estratégia antes de escolher o imóvel",
+  "O que os dados de Itapema e Porto Belo dizem hoje",
+  "Pronto ou na planta: as contas para comparar",
+  "Ficha de decisão para usar antes da proposta",
 ];
 
 export default function Guia() {

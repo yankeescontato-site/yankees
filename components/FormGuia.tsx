@@ -62,7 +62,7 @@ export default function FormGuia({ pdf }: Props) {
         {pdf ? (
           <>
             <p className="guia-nota">Toque no botão para baixar. Guarde o arquivo no celular para ler com calma.</p>
-            <a className="btn btn-azul guia-btn" href={pdf} download>
+            <a className="btn btn-azul guia-btn" href={pdf} download="Manual-do-Investidor-Yankees.pdf">
               Baixar o guia <Seta />
             </a>
           </>
