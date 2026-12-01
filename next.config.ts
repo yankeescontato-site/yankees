@@ -39,6 +39,8 @@ const config: NextConfig = {
     return [
       { source: "/quem-somos", destination: "/quemsomos", permanent: true },
       { source: "/imoveis-prontos", destination: "/imoveis-venda", permanent: true },
+      // QR code do flyer de rua: link curto, com a origem marcada para medir os cadastros.
+      { source: "/flyer", destination: "/guia?utm_source=flyer&utm_medium=carro", permanent: false },
       // Favoritos ainda não existe no site novo: temporário.
       { source: "/favoritos", destination: "/", permanent: false },
     ];

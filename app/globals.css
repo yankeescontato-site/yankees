@@ -648,3 +648,36 @@ button, input, select { font: inherit; color: inherit; }
 .artigo-meta { font-size: 13px; font-weight: 500; letter-spacing: 0.02em; color: var(--texto-2); }
 .topo-artigo .artigo-meta { display: block; margin-top: 18px; }
 .artigo-apoio { margin-top: 16px; max-width: 720px; font-size: 18px; line-height: 1.5; color: var(--texto-2); }
+
+/* ===================== GUIA (página do QR code do flyer) ===================== */
+.guia-titulo { color: var(--azul); margin: 16px 0 18px; }
+.guia-titulo b { color: var(--azul); font-weight: 640; }
+.guia-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); grid-template-areas: "intro form" "itens form"; column-gap: clamp(32px, 6vw, 96px); row-gap: 0; align-items: start; }
+.guia-intro { grid-area: intro; align-self: end; }
+.guia-form { grid-area: form; align-self: center; }
+.guia-itens { grid-area: itens; list-style: none; display: grid; gap: 12px; margin-top: 26px; align-self: start; }
+.guia-itens li { position: relative; padding-left: 30px; font-size: 16px; color: var(--texto); }
+.guia-itens li::before { content: ""; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--azul); box-shadow: inset 0 0 0 4px #c9d1ee; }
+.guia-caixa { display: grid; gap: 16px; background: var(--card); border-radius: 20px; padding: clamp(24px, 4vw, 40px); box-shadow: var(--sombra); border: 1px solid var(--linha); }
+.guia-caixa-titulo { font-size: clamp(24px, 2.6vw, 30px); font-weight: 440; letter-spacing: -0.01em; line-height: 1.15; color: rgba(0, 30, 127, .6); margin-bottom: 4px; }
+.guia-caixa-titulo b { color: var(--azul); font-weight: 600; }
+.guia-campo { display: grid; gap: 6px; }
+.guia-campo span { font-size: 13px; font-weight: 520; color: var(--texto-2); letter-spacing: .02em; }
+.guia-campo input { height: 52px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--linha-forte); background: var(--tela); font-size: 17px; color: var(--texto); outline: none; transition: border-color .2s, box-shadow .2s; }
+.guia-campo input:focus { border-color: var(--azul); box-shadow: 0 0 0 3px rgba(0, 30, 127, .15); }
+.guia-isca { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.guia-aceite { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.45; color: var(--texto-2); cursor: pointer; }
+.guia-aceite input { width: 18px; height: 18px; margin-top: 1px; flex: none; accent-color: var(--azul); }
+.guia-erro { font-size: 14px; color: #b3261e; font-weight: 500; }
+.guia-btn { width: 100%; justify-content: center; height: 54px; font-size: 17px; }
+.guia-btn:disabled { opacity: .6; cursor: wait; }
+.guia-btn svg { width: 20px; height: 20px; }
+.guia-nota { font-size: 15px; color: var(--texto-2); line-height: 1.5; }
+@media (max-width: 860px) {
+  .guia.aviso { padding-top: 112px; min-height: 0; }
+  .guia-grid { grid-template-columns: 1fr; grid-template-areas: "intro" "form" "itens"; }
+  .guia-titulo { font-size: 40px; margin: 10px 0 12px; }
+  .guia .lead { font-size: 16px; }
+  .guia-form { margin-top: 24px; }
+  .guia-itens { margin-top: 32px; }
+}
