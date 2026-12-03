@@ -43,7 +43,7 @@ export default async function PaginaImovel({ params }: Props) {
   const fatos = [
     i.areaPrivativa && { v: i.areaPrivativa.toLocaleString("pt-BR"), r: "m² privativos" },
     i.suites && { v: i.suites, r: i.suites > 1 ? "suítes" : "suíte" },
-    i.dormitorios && { v: i.dormitorios, r: "dormitórios" },
+    i.dormitorios && { v: i.dormitorios, r: i.dormitorios > 1 ? "dormitórios" : "dormitório" },
     i.banheiros && { v: i.banheiros, r: "banheiros" },
     i.vagas && { v: i.vagas, r: i.vagas > 1 ? "vagas" : "vaga" },
   ].filter(Boolean) as { v: string | number; r: string }[];

@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Card from "./Card";
-import { FAIXAS, type Resumo as Imovel } from "@/lib/base";
+import { FAIXAS, totalQuartos, type Resumo as Imovel } from "@/lib/base";
 
 const ORDENS: Record<string, (a: Imovel, b: Imovel) => number> = {
   destaque: (a, b) => b.nFotos - a.nFotos,
@@ -30,7 +30,7 @@ export default function Listagem({ lista, aluguel = false }: { lista: Imovel[]; 
     return lista
       .filter((i) => !cidade || i.cidade === cidade)
       .filter((i) => !bairro || i.bairro === bairro)
-      .filter((i) => !quartos || Math.max(i.dormitorios ?? 0, i.suites ?? 0) >= quartos)
+      .filter((i) => !quartos || totalQuartos(i) >= quartos)
       .filter((i) => faixa < 0 || (i.preco != null && i.preco >= min && i.preco < max))
       .sort(ORDENS[ordem]);
   }, [lista, cidade, bairro, quartos, faixa, ordem]);

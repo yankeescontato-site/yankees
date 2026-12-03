@@ -16,7 +16,13 @@ export default function Card({ i, prioridade = false }: { i: Imovel | Resumo; pr
         <span className="card-preco num">{preco(i)}</span>
         <div className="specs num">
           {i.areaPrivativa ? <span><b>{i.areaPrivativa.toLocaleString("pt-BR")}</b> m²</span> : null}
-          {i.suites ? <span><b>{i.suites}</b> {i.suites > 1 ? "suítes" : "suíte"}</span> : i.dormitorios ? <span><b>{i.dormitorios}</b> dorm.</span> : null}
+          {i.suites || i.dormitorios ? (
+            <span>
+              {i.suites ? <><b>{i.suites}</b> {i.suites > 1 ? "suítes" : "suíte"}</> : null}
+              {i.suites && i.dormitorios ? " + " : null}
+              {i.dormitorios ? <><b>{i.dormitorios}</b> dorm.</> : null}
+            </span>
+          ) : null}
           {i.vagas ? <span><b>{i.vagas}</b> {i.vagas > 1 ? "vagas" : "vaga"}</span> : null}
         </div>
       </div>

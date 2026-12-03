@@ -14,6 +14,7 @@ export type Imovel = {
   observacao: string | null;
   descricao: string;
   suites: number | null;
+  /** Dormitórios que NÃO são suíte (1 suíte + 1 dormitório = 2 quartos). */
   dormitorios: number | null;
   banheiros: number | null;
   vagas: number | null;
@@ -28,6 +29,9 @@ export type Imovel = {
 
 /** Versão leve para listagens no navegador (sem descrição e com só a capa). */
 export type Resumo = Omit<Imovel, "descricao" | "lazer"> & { nFotos: number };
+
+/** Total de quartos: suítes + dormitórios comuns. */
+export const totalQuartos = (i: Pick<Imovel, "suites" | "dormitorios">) => (i.suites ?? 0) + (i.dormitorios ?? 0);
 
 /** Quantas fotos dá para passar pelas setas do card, sem abrir o imóvel. */
 export const FOTOS_NO_CARD = 8;
