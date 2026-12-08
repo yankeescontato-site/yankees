@@ -21,7 +21,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const i = buscarImovel((await params).id);
   if (!i) return {};
-  const titulo = `${tituloBonito(i.titulo)}, ${i.bairro}, ${i.cidade}`;
+  const titulo = [tituloBonito(i.titulo), i.bairro, i.cidade].filter(Boolean).join(", ");
   return {
     title: titulo,
     description: i.descricao.slice(0, 160),
