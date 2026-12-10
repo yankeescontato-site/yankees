@@ -11,14 +11,14 @@
     "importar:lapel": "node scripts/importar-lapel.mjs"
   },
   "dependencies": {
-    "next": "^15.5.28",
+    "next": "^15.5.29",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@types/node": "^26.6.5",
-    "@types/react": "^19.3.0",
-    "typescript": "5.8"
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "typescript": "5.9"
   },
   "overrides": {
     "postcss": "^8.5.32"
