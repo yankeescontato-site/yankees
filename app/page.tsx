@@ -4,6 +4,8 @@ import Card from "@/components/Card";
 import ArtigoCard from "@/components/ArtigoCard";
 import Depoimentos from "@/components/Depoimentos";
 import Trilho from "@/components/Trilho";
+import Videos from "@/components/Videos";
+import videos from "@/data/videos.json";
 import { Seta, Whats } from "@/components/Icones";
 import depoimentos from "@/data/depoimentos.json";
 import { recentes } from "@/lib/artigos";
@@ -165,6 +167,19 @@ export default function Home() {
             </div>
           </div>
           <div className="rv"><Depoimentos lista={depoimentos} /></div>
+        </div>
+      </section>
+
+      <section className="secao" id="videos">
+        <div className="wrap">
+          <div className="secao-cab rv">
+            <div>
+              <span className="eyebrow">Direto do nosso Instagram</span>
+              <h2 className="h2">Itapema <b>em vídeo</b></h2>
+            </div>
+            <a className="link-seta" href="https://www.instagram.com/yankeesitapema/" target="_blank" rel="noopener"><span>Seguir no Instagram</span><Seta /></a>
+          </div>
+          <div className="rv"><Videos lista={videos} /></div>
         </div>
       </section>
 
