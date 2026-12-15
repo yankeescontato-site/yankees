@@ -4,15 +4,26 @@ import { useState } from "react";
 import { Seta } from "./Icones";
 import { FAIXAS, STATUS, type Status } from "@/lib/base";
 
-export default function Busca({ cidades }: { cidades: string[] }) {
+// "CDG 006", "cdg6" e "6" levam todos ao mesmo imóvel
+const numero = (t: string) => t.replace(/\D/g, "").replace(/^0+/, "");
+
+export default function Busca({ cidades, codigos = {} }: { cidades: string[]; codigos?: Record<string, string> }) {
   const router = useRouter();
   const [status, setStatus] = useState<Status>("lancamento");
   const [cidade, setCidade] = useState("");
   const [quartos, setQuartos] = useState("");
   const [faixa, setFaixa] = useState("");
+  const [codigo, setCodigo] = useState("");
+  const [semCodigo, setSemCodigo] = useState(false);
 
   function buscar(e: React.FormEvent) {
     e.preventDefault();
+    if (codigo.trim()) {
+      const n = numero(codigo);
+      const achado = Object.keys(codigos).find((ref) => numero(ref) === n && n !== "");
+      if (achado) return router.push(codigos[achado]);
+      return setSemCodigo(true);
+    }
     const q = new URLSearchParams();
     if (cidade) q.set("cidade", cidade);
     if (quartos) q.set("quartos", quartos);
@@ -44,6 +55,9 @@ export default function Busca({ cidades }: { cidades: string[] }) {
           <option value="">Qualquer</option>
           {FAIXAS.map(([nome], n) => <option key={nome} value={n}>{nome}</option>)}
         </select>
+      </label>
+      <label className="busca-codigo"><span>{semCodigo ? "Código não encontrado" : "Código"}</span>
+        <input value={codigo} onChange={(e) => { setCodigo(e.target.value); setSemCodigo(false); }} placeholder="CDG" inputMode="text" autoCapitalize="characters" aria-invalid={semCodigo} aria-label="Código do imóvel" />
       </label>
       <button className="btn btn-azul" type="submit">Buscar <Seta /></button>
     </form>

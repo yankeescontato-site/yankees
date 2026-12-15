@@ -9,7 +9,7 @@ import videos from "@/data/videos.json";
 import { Seta, Whats } from "@/components/Icones";
 import depoimentos from "@/data/depoimentos.json";
 import { recentes } from "@/lib/artigos";
-import { STATUS, destaques, foto, imoveis, linkWhats, porStatus, type Status } from "@/lib/imoveis";
+import { STATUS, destaques, foto, imoveis, linkWhats, porStatus, urlImovel, type Status } from "@/lib/imoveis";
 
 
 // Países de clientes, na ordem da faixa da marca (Grafismos/Bandeiras)
@@ -28,6 +28,7 @@ const PILARES = [
 
 export default function Home() {
   const cidades = [...new Set(imoveis.map((i) => i.cidade).filter(Boolean))].sort() as string[];
+  const codigos = Object.fromEntries(imoveis.filter((i) => i.referencia).map((i) => [i.referencia as string, urlImovel(i)]));
   const capas: Record<Status, string> = {
     "pre-lancamento": destaques("pre-lancamento", 1)[0]?.fotosOrigem[0],
     lancamento: destaques("lancamento", 1)[0]?.fotosOrigem[0],
@@ -58,7 +59,7 @@ export default function Home() {
               ))}
             </ul>
           </div>
-          <div className="hero-busca sobe d3"><Busca cidades={cidades} /></div>
+          <div className="hero-busca sobe d3"><Busca cidades={cidades} codigos={codigos} /></div>
         </div>
       </section>
 

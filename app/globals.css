@@ -151,20 +151,25 @@ button, input, select { font: inherit; color: inherit; }
 @keyframes sobe { to { opacity: 1; transform: none; } }
 
 /* ---------- Busca (pílula com botão acoplado) ---------- */
-.busca { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; align-items: stretch; border: 1px solid var(--linha-forte); border-radius: var(--pilula); background: rgba(52,53,65,.55); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); text-align: left; overflow: hidden; }
-.busca label { display: flex; flex-direction: column; gap: 2px; padding: 10px 22px; border-right: 1px solid var(--linha); min-width: 0; }
-.busca label:first-child { padding-left: 28px; }
+.busca { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(84px, .55fr) auto; align-items: stretch; border: 1px solid var(--linha-forte); border-radius: var(--pilula); background: rgba(52,53,65,.55); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); text-align: left; overflow: hidden; }
+.busca label { display: flex; flex-direction: column; gap: 2px; padding: 10px 18px; border-right: 1px solid var(--linha); min-width: 0; }
+.busca label:first-child { padding-left: 24px; }
 .busca label span { font-size: 12px; color: var(--texto-2); letter-spacing: .01em; }
 .busca select { border: 0; background: transparent; font-size: 16px; color: var(--texto); appearance: none; cursor: pointer; outline: none; padding-right: 16px; text-overflow: ellipsis;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23C3C3CC' stroke-width='1.4'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: right center; }
 .busca select option { background: var(--card); color: var(--texto); }
 .busca select:disabled { opacity: .4; }
+.busca input { border: 0; background: transparent; font-size: 16px; color: var(--texto); outline: none; width: 100%; min-width: 0; padding: 0; text-transform: uppercase; font-family: inherit; }
+.busca input::placeholder { color: var(--texto-2); opacity: .7; }
+.busca-codigo span { white-space: nowrap; }
+.busca input[aria-invalid="true"] { color: #ffb4b4; }
 .busca .btn { height: auto; border-radius: 0 var(--pilula) var(--pilula) 0; padding: 0 28px; }
 @media (max-width: 860px) {
   .busca { grid-template-columns: 1fr 1fr; border-radius: 24px; }
   .busca label, .busca label:first-child { padding: 12px 18px; border-bottom: 1px solid var(--linha); }
   .busca label:nth-child(2n) { border-right: 0; }
+  .busca .busca-codigo { grid-column: 1 / -1; border-right: 0; }
   .busca .btn { grid-column: 1 / -1; height: 52px; border-radius: 0 0 24px 24px; }
 }
 
@@ -518,7 +523,8 @@ section:has(.depo-mapa) { overflow-x: clip; }
 /* topo da home e busca (sobre foto) */
 .tema-claro .hero .eyebrow, .tema-claro .hero-rodape p { color: var(--branco); }
 .tema-claro .hero-img::after { background: linear-gradient(180deg, rgba(10,14,40,.55) 0%, rgba(10,14,40,.3) 40%, rgba(10,14,40,.55) 80%, rgba(10,14,40,.7) 100%); }
-.tema-claro .busca select { color: var(--branco); }
+.tema-claro .busca select, .tema-claro .busca input { color: var(--branco); }
+.tema-claro .busca input::placeholder { color: rgba(255,255,255,.6); }
 .tema-claro .busca label span { color: rgba(255,255,255,.75); }
 .tema-claro .busca select option { color: var(--texto); background: var(--branco); }
 
@@ -712,3 +718,5 @@ section:has(.depo-mapa) { overflow-x: clip; }
 .video-nav { top: 50%; transform: translateY(-50%); }
 .video-nav.ant { left: -64px; } .video-nav.prox { right: -64px; }
 @media (max-width: 620px) { .video-nav.ant { left: 8px; } .video-nav.prox { right: 8px; } .video-nav { background: rgba(53,54,70,.7); } }
+/* busca por código: aviso em vermelho claro quando o código não existe */
+.busca-codigo:has([aria-invalid="true"]) span, .tema-claro .busca input[aria-invalid="true"] { color: #ffb4b4; }
