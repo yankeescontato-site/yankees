@@ -41,7 +41,6 @@ function redirecionamentoAntigo(slug: string): string | null {
   const dorm = slug.match(/^apartamentos-(venda|lancamento|pre-lancamento|aluguel)-(\d+)-dormitorios$/);
   if (dorm) return `${ROTA_TIPO[dorm[1]]}?quartos=${dorm[2]}`;
   if (/^imoveis-[a-z0-9-]+-sc$/.test(slug)) return "/";
-  if (slug === "links") return "/";
   return null;
 }
 
