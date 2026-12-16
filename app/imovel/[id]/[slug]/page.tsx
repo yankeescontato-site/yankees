@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { permanentRedirect } from "next/navigation";
 import Card from "@/components/Card";
+import FormLead from "@/components/FormLead";
+import { ehFichaAntiga, itensDaFicha, metaDescricao, resumoDoImovel } from "@/lib/descricao";
 import Galeria, { BotaoGaleria } from "@/components/Galeria";
 import { Seta, Whats } from "@/components/Icones";
 import { STATUS, buscarImovel, foto, imoveis, linkWhats, preco, similares, tituloBonito, urlImovel } from "@/lib/imoveis";
@@ -24,9 +26,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const titulo = [tituloBonito(i.titulo), i.bairro, i.cidade].filter(Boolean).join(", ");
   return {
     title: titulo,
-    description: i.descricao.slice(0, 160),
+    description: metaDescricao(i),
     alternates: { canonical: urlImovel(i) },
-    openGraph: { title: titulo, images: [foto(i.fotosOrigem[0], 1200)] },
+    openGraph: { title: titulo, description: metaDescricao(i), images: [foto(i.fotosOrigem[0], 1200)] },
   };
 }
 
@@ -39,7 +41,10 @@ export default async function PaginaImovel({ params }: Props) {
   const nome = tituloBonito(i.titulo);
   const st = STATUS[i.status];
   const msg = `Olá! Tenho interesse no ${nome}${i.referencia ? ` (ref. ${i.referencia})` : ""}. Pode me passar mais informações?`;
-  const paragrafos = i.descricao.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  // descrição antiga do painel (lista "+ Suítes: [1]"): vira resumo + ficha de características
+  const fichaAntiga = ehFichaAntiga(i.descricao);
+  const paragrafos = fichaAntiga ? [resumoDoImovel(i)] : i.descricao.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  const caracteristicas = fichaAntiga ? itensDaFicha(i.descricao) : [];
   const fatos = [
     i.areaPrivativa && { v: i.areaPrivativa.toLocaleString("pt-BR"), r: "m² privativos" },
     i.suites && { v: i.suites, r: i.suites > 1 ? "suítes" : "suíte" },
@@ -54,9 +59,28 @@ export default async function PaginaImovel({ params }: Props) {
     name: nome,
     url: `https://www.yankeesitapema.com.br${urlImovel(i)}`,
     image: i.fotosOrigem.slice(0, 5),
-    description: i.descricao.slice(0, 500),
-    ...(i.preco && { offers: { "@type": "Offer", price: i.preco, priceCurrency: "BRL" } }),
-    ...(i.lat && { contentLocation: { "@type": "Place", geo: { "@type": "GeoCoordinates", latitude: i.lat, longitude: i.lng } } }),
+    description: fichaAntiga ? resumoDoImovel(i) : i.descricao.slice(0, 500),
+    ...(i.referencia && { identifier: i.referencia }),
+    ...(i.preco && {
+      offers: {
+        "@type": "Offer",
+        price: i.preco,
+        priceCurrency: "BRL",
+        businessFunction: i.status === "aluguel" ? "http://purl.org/goodrelations/v1#LeaseOut" : "http://purl.org/goodrelations/v1#Sell",
+        availability: "https://schema.org/InStock",
+        seller: { "@id": "https://www.yankeesitapema.com.br/#yankees" },
+      },
+    }),
+    about: {
+      "@type": i.titulo.toLowerCase().includes("casa") ? "House" : "Apartment",
+      name: nome,
+      ...(i.areaPrivativa && { floorSize: { "@type": "QuantitativeValue", value: i.areaPrivativa, unitCode: "MTK" } }),
+      ...((i.suites || i.dormitorios) && { numberOfBedrooms: (i.suites ?? 0) + (i.dormitorios ?? 0) }),
+      ...(i.banheiros && { numberOfBathroomsTotal: i.banheiros }),
+      ...(i.lazer.length && { amenityFeature: i.lazer.slice(0, 12).map((l) => ({ "@type": "LocationFeatureSpecification", name: l, value: true })) }),
+      address: { "@type": "PostalAddress", ...(i.bairro && { streetAddress: i.bairro }), addressLocality: i.cidade, addressRegion: i.uf, addressCountry: "BR" },
+      ...(i.lat && { geo: { "@type": "GeoCoordinates", latitude: i.lat, longitude: i.lng } }),
+    },
   };
 
   return (
@@ -85,6 +109,13 @@ export default async function PaginaImovel({ params }: Props) {
             {paragrafos.map((p, n) => <p key={n}>{p}</p>)}
           </section>
 
+          {caracteristicas.length > 0 && (
+            <section className="im-bloco">
+              <h2>Características</h2>
+              <ul className="lazer ficha">{caracteristicas.map((c) => <li key={c}>{c}</li>)}</ul>
+            </section>
+          )}
+
           <section className="im-bloco">
             <h2>Fotos</h2>
             <Galeria fotos={i.fotosOrigem} titulo={nome} />
@@ -111,6 +142,14 @@ export default async function PaginaImovel({ params }: Props) {
           {i.observacao && <p className="obs">{i.observacao}</p>}
           <a className="btn btn-whats" href={linkWhats(msg)} target="_blank" rel="noopener"><Whats /> Quero saber mais</a>
           <a className="btn btn-linha" href={linkWhats(`Olá! Gostaria de agendar uma visita (presencial ou por vídeo) ao ${nome}.`)} target="_blank" rel="noopener">Agendar visita <Seta /></a>
+          {i.status !== "aluguel" && <><hr />
+          <FormLead
+            tipo="tabela"
+            imovel={i.id}
+            titulo={<>Receba a <b>tabela e a planta</b></>}
+            botao="Quero receber"
+            msgWhats={`Olá! Pedi a tabela e a planta do ${nome}${i.referencia ? ` (ref. ${i.referencia})` : ""} pelo site.`}
+          /></>}
           <hr />
           <div className="ref"><span>Referência</span><b>{i.referencia}</b></div>
         </aside>

@@ -3,10 +3,11 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Suspense } from "react";
 import Listagem from "@/components/Listagem";
+import { BAIRROS } from "@/lib/bairros";
 import { STATUS, imoveis, porStatus, resumo, type Imovel, type Status } from "@/lib/imoveis";
 
 // Mesmas URLs do site antigo, para não perder posição no Google.
-type Pagina = { titulo: string; destaque: string; eyebrow: string; frase: string; lista: () => Imovel[]; aluguel?: boolean };
+type Pagina = { titulo: string; destaque: string; eyebrow: string; frase: string; lista: () => Imovel[]; aluguel?: boolean; texto?: string };
 
 const CIDADES: Record<string, string> = {
   "imoveis-itapema-sc": "Itapema",
@@ -24,6 +25,16 @@ function pagina(slug: string): Pagina | null {
   if (cidade) {
     const nome = cidade === "Camboriú" ? "Balneário Camboriú" : cidade;
     return { titulo: "Imóveis em", destaque: nome, eyebrow: "Santa Catarina", frase: `Lançamentos, pré-lançamentos e prontos para morar em ${nome}.`, lista: () => imoveis.filter((i) => i.cidade === cidade && i.status !== "aluguel") };
+  }
+  const b = BAIRROS[slug];
+  if (b) {
+    const cidade = b.cidade === "Balneário Camboriú" ? "Camboriú" : b.cidade;
+    return {
+      titulo: "Imóveis em", destaque: b.bairro, eyebrow: `${b.cidade} · SC`,
+      frase: `Lançamentos, pré-lançamentos e prontos para morar no bairro ${b.bairro}, em ${b.cidade}.`,
+      texto: b.texto,
+      lista: () => imoveis.filter((i) => i.cidade === cidade && i.bairro === b.bairro && i.status !== "aluguel"),
+    };
   }
   return null;
 }
@@ -47,12 +58,14 @@ function redirecionamentoAntigo(slug: string): string | null {
 // dynamicParams ligado só para os endereços antigos acima virarem 301; o resto continua 404.
 export const dynamicParams = true;
 export function generateStaticParams() {
-  return [...Object.values(STATUS).map((s) => s.rota.slice(1)), ...Object.keys(CIDADES)].map((categoria) => ({ categoria }));
+  return [...Object.values(STATUS).map((s) => s.rota.slice(1)), ...Object.keys(CIDADES), ...Object.keys(BAIRROS)].map((categoria) => ({ categoria }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ categoria: string }> }): Promise<Metadata> {
   const p = pagina((await params).categoria);
-  return p ? { title: `${p.titulo} ${p.destaque}`, description: p.frase } : {};
+  const { categoria } = await params;
+  // canônico sem os filtros (?quartos=3 etc.): o Google trata a lista filtrada como a mesma página
+  return p ? { title: `${p.titulo} ${p.destaque}`, description: p.frase, alternates: { canonical: `/${categoria}` } } : {};
 }
 
 export default async function Categoria({ params }: { params: Promise<{ categoria: string }> }) {
@@ -71,6 +84,7 @@ export default async function Categoria({ params }: { params: Promise<{ categori
           <span className="eyebrow sobe">{p.eyebrow}</span>
           <h1 className="display sobe d1">{p.titulo} <b>{p.destaque}</b></h1>
           <p className="lead sobe d2">{p.frase}</p>
+          {p.texto && <p className="topo-texto sobe d2">{p.texto}</p>}
           <nav className="abas sobe d3" aria-label="Categorias">
             {Object.values(STATUS).map((s) => (
               <Link key={s.rota} href={s.rota} aria-current={s.rota === `/${categoria}` ? "page" : undefined}>{s.plural}</Link>

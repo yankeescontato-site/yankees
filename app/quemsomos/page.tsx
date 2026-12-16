@@ -5,6 +5,7 @@ import { Seta } from "@/components/Icones";
 export const metadata: Metadata = {
   title: "A Yankees",
   description: "Yankees Negócios Imobiliários: 13 anos de curadoria imobiliária em Itapema, com clientes do Brasil e de mais de 15 países.",
+  alternates: { canonical: "/quemsomos" },
 };
 
 export default function QuemSomos() {

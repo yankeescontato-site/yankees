@@ -3,19 +3,9 @@
 // e fica só no servidor (LAPEL_GUIA_WEBHOOK), nunca no navegador.
 
 import { NextResponse } from "next/server";
+import { limpa, telefone, utms } from "@/lib/lead";
 
 export const dynamic = "force-dynamic";
-
-const limpa = (v: unknown, max: number) => (typeof v === "string" ? v.trim().replace(/\s+/g, " ").slice(0, max) : "");
-
-/** Celular do Brasil com DDD (10 ou 11 dígitos) ou número já com código do país. */
-function telefone(v: string): string | null {
-  const d = v.replace(/\D/g, "");
-  if (d.length === 10 || d.length === 11) return "+55" + d;
-  if ((d.length === 12 || d.length === 13) && d.startsWith("55")) return "+" + d;
-  if (v.trim().startsWith("+") && d.length >= 8 && d.length <= 15) return "+" + d;
-  return null;
-}
 
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
@@ -42,16 +32,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ erro: "Cadastro indisponível agora. Tente pelo WhatsApp." }, { status: 503 });
   }
 
-  const utm = ["utm_source", "utm_medium", "utm_campaign"]
-    .map((k) => [k, limpa(body[k], 80)])
-    .filter(([, v]) => v)
-    .map(([k, v]) => `${k}: ${v}`);
-
   const mensagem = [
     "Pediu o guia de como investir (flyer).",
     `Cidade onde mora: ${cidade}`,
     "Autorizou contato da Yankees (LGPD).",
-    ...utm,
+    ...utms(body),
   ].join("\n");
 
   try {

@@ -720,3 +720,59 @@ section:has(.depo-mapa) { overflow-x: clip; }
 @media (max-width: 620px) { .video-nav.ant { left: 8px; } .video-nav.prox { right: 8px; } .video-nav { background: rgba(53,54,70,.7); } }
 /* busca por código: aviso em vermelho claro quando o código não existe */
 .busca-codigo:has([aria-invalid="true"]) span, .tema-claro .busca input[aria-invalid="true"] { color: #ffb4b4; }
+
+/* ===== melhorias 16/12/2026 ===== */
+/* capa: título visível */
+.hero .hero-titulo { max-width: 17ch; margin: 14px auto 22px; color: var(--branco); text-wrap: balance; font-size: clamp(36px, 5.4vw, 70px); }
+.hero .hero-titulo b { font-weight: 640; }
+@media (max-width: 620px) { .hero .hero-titulo { font-size: 34px; margin: 10px auto 16px; } .hero .eyebrow { font-size: 11px; } }
+
+/* topo de páginas de bairro */
+.topo-texto { max-width: 680px; margin: 20px auto 0; font-size: 16px; line-height: 1.65; color: var(--texto-2); }
+
+/* página do imóvel: números compactos no celular */
+@media (max-width: 620px) {
+  .im-fatos { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .im-fatos div { padding: 12px 10px; }
+  .im-fatos strong { font-size: 22px; }
+  .im-fatos span { font-size: 12px; margin-top: 4px; }
+}
+.ficha li { font-size: 14px; }
+
+/* formulário curto de lead (tabela e planta, temporada, inglês) */
+.form-lead { display: grid; gap: 14px; }
+.form-lead-titulo { font-size: 20px; font-weight: 440; line-height: 1.2; color: rgba(0, 30, 127, .65); }
+.form-lead-titulo b { color: var(--azul); font-weight: 600; }
+.form-lead .btn { width: 100%; margin-top: 0 !important; }
+.form-lead .guia-campo input { height: 48px; font-size: 16px; }
+.form-lead .guia-aceite a { color: var(--azul); text-decoration: underline; }
+.form-lead-nota { font-size: 15px; color: var(--texto-2); }
+.guia-aceite a { color: var(--azul); text-decoration: underline; }
+
+/* temporada */
+.temporada { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+.temporada .form-lead { background: var(--card); border-radius: 20px; padding: clamp(24px, 3vw, 36px); box-shadow: var(--sombra); border: 1px solid var(--linha); }
+.pilares-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) { .temporada { grid-template-columns: 1fr; } .pilares-3 { grid-template-columns: 1fr; } .pilares-3 h3 { margin-top: 16px; } }
+
+/* política de privacidade: uma coluna de leitura */
+.politica { grid-template-columns: 1fr; max-width: 760px; }
+.politica h2 { font-size: 22px; font-weight: 560; color: var(--azul); margin: 40px 0 12px; }
+.politica h2:first-child { margin-top: 0; }
+.politica ul { margin: 0 0 1.1em 1.2em; display: grid; gap: 8px; }
+.politica li { font-size: 17px; line-height: 1.6; color: var(--texto-2); }
+.politica a { color: var(--azul); text-decoration: underline; }
+
+/* blog: capa e autor */
+.artigo-card { padding: 0 0 28px; overflow: hidden; }
+.artigo-card > :not(.artigo-capa) { margin-inline: 28px; }
+.artigo-capa { width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; display: block; margin-bottom: 8px; }
+.artigo-autor { display: flex; align-items: center; gap: 12px; margin-top: 18px; font-size: 14px; color: var(--texto-2); }
+.artigo-autor img { width: 40px; height: 40px; border-radius: 50%; background: var(--azul); padding: 8px; }
+.artigo-autor b { display: block; color: var(--texto); font-weight: 560; }
+
+/* inglês */
+.faq-en { margin-bottom: 24px; }
+.faq-en h3 { font-size: 18px; font-weight: 560; color: var(--azul); margin-bottom: 6px; }
+.faq-en p { font-size: 16px; line-height: 1.6; color: var(--texto-2); }
+.secao-papel .temporada .form-lead { background: #fff; }

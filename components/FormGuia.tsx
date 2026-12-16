@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { Seta, Whats } from "@/components/Icones";
+import Link from "next/link";
+import { evento } from "@/components/Rastreio";
 import { linkWhats } from "@/lib/base";
 
 /** (47) 99773-8377 enquanto a pessoa digita. */
@@ -43,6 +45,7 @@ export default function FormGuia({ pdf }: Props) {
       });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.erro || "Não conseguimos registrar agora.");
+      evento("Lead", { content_name: "guia" });
       setNome(String(f.get("nome") || "").split(" ")[0]);
       setEstado("pronto");
       requestAnimationFrame(() => document.querySelector(".guia-form")?.scrollIntoView({ behavior: "smooth", block: "start" }));
@@ -107,7 +110,7 @@ export default function FormGuia({ pdf }: Props) {
       <input className="guia-isca" name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <label className="guia-aceite">
         <input type="checkbox" name="aceite" required aria-label="Autorizo a Yankees a falar comigo pelo WhatsApp" />
-        <span>Autorizo a Yankees a falar comigo pelo WhatsApp. Meus dados não serão passados a terceiros.</span>
+        <span>Autorizo a Yankees a falar comigo pelo WhatsApp. Meus dados não serão passados a terceiros (<Link href="/privacidade">política de privacidade</Link>).</span>
       </label>
       {erro && <p className="guia-erro" role="alert">{erro}</p>}
       <button className="btn btn-azul guia-btn" type="submit" disabled={estado === "enviando"}>

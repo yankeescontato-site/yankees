@@ -21,7 +21,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = buscarArtigo((await params).id);
   if (!a) return {};
-  return { title: a.titulo, description: a.resumo, alternates: { canonical: urlArtigo(a) }, openGraph: { type: "article", title: a.titulo, description: a.resumo } };
+  return { title: a.titulo, description: a.resumo, alternates: { canonical: urlArtigo(a) }, openGraph: { type: "article", title: a.titulo, description: a.resumo, images: [`/capas/blog/${a.id}`], ...(a.data ? { publishedTime: a.data } : {}) } };
 }
 
 export default async function PaginaArtigo({ params }: Props) {
@@ -39,7 +39,10 @@ export default async function PaginaArtigo({ params }: Props) {
     url: `https://www.yankeesitapema.com.br${urlArtigo(a)}`,
     ...(a.data ? { datePublished: a.data } : {}),
     ...(a.categoria ? { articleSection: a.categoria } : {}),
-    publisher: { "@type": "RealEstateAgent", name: "Yankees Negócios Imobiliários" },
+    ...(a.atualizado ? { dateModified: a.atualizado } : {}),
+    image: `https://www.yankeesitapema.com.br/capas/blog/${a.id}`,
+    author: { "@type": "Organization", name: "Equipe Yankees Negócios Imobiliários", url: "https://www.yankeesitapema.com.br/quemsomos" },
+    publisher: { "@id": "https://www.yankeesitapema.com.br/#yankees" },
   };
 
   return (
@@ -51,6 +54,10 @@ export default async function PaginaArtigo({ params }: Props) {
           <h1 className="display sobe d1">{a.titulo}</h1>
           {a.subtitulo && <p className="artigo-apoio sobe d2">{a.subtitulo}</p>}
           {meta && <span className="artigo-meta sobe d2">{meta}</span>}
+          <div className="artigo-autor sobe d2">
+            <img src="/brand/coroa-branca.svg" alt="" />
+            <span><b>Equipe Yankees</b>Corretores em Itapema há 13 anos · CRECI 4977-J</span>
+          </div>
         </div>
       </section>
       <section className="secao" style={{ paddingTop: 40 }}>

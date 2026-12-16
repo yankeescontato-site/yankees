@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Email, Telefone, Whats } from "@/components/Icones";
 import { CELULAR, EMAIL, ENDERECO, TELEFONE, linkWhats } from "@/lib/imoveis";
 
-export const metadata: Metadata = { title: "Contato", description: "Fale com a Yankees Negócios Imobiliários em Itapema/SC." };
+export const metadata: Metadata = { title: "Contato", description: "Fale com a Yankees Negócios Imobiliários em Itapema/SC.", alternates: { canonical: "/contato" } };
 
 export default function Contato() {
   return (

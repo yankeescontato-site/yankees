@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Busca from "@/components/Busca";
 import Card from "@/components/Card";
@@ -11,6 +12,8 @@ import depoimentos from "@/data/depoimentos.json";
 import { recentes } from "@/lib/artigos";
 import { STATUS, destaques, foto, imoveis, linkWhats, porStatus, urlImovel, type Status } from "@/lib/imoveis";
 
+// Cada página declara o próprio endereço oficial (o layout não, senão todas apontariam para a home).
+export const metadata: Metadata = { alternates: { canonical: "/", languages: { "pt-BR": "/", en: "/en" } } };
 
 // Países de clientes, na ordem da faixa da marca (Grafismos/Bandeiras)
 const BANDEIRAS: [string, string][] = [
@@ -49,8 +52,8 @@ export default function Home() {
         /></div>
         <div className="hero-legenda sobe d4"><strong>Meia Praia</strong>Itapema · SC</div>
         <div className="wrap hero-in">
-          {/* título invisível: a capa não mostra frase grande, mas o Google e os leitores de tela precisam de um título */}
-          <h1 className="so-leitor">Yankees Negócios Imobiliários: imóveis em Itapema, Porto Belo e Balneário Camboriú</h1>
+          <span className="eyebrow sobe d1">Itapema · Porto Belo · Balneário Camboriú</span>
+          <h1 className="display hero-titulo sobe d1">Imóveis no litoral catarinense, <b>de onde você estiver.</b></h1>
           <div className="hero-rodape sobe d2">
             <p>Há 13 anos conectamos clientes do Brasil e de mais de 15 países aos melhores endereços do litoral catarinense.</p>
             <ul className="bandeiras" aria-label="Países de clientes Yankees">

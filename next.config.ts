@@ -5,11 +5,12 @@ import type { NextConfig } from "next";
 // o que fica bloqueado é qualquer script, iframe ou imagem de origem desconhecida.
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  // Pixel da Meta (connect.facebook.net) e Vercel Analytics (/_vercel, mesma origem)
+  "script-src 'self' 'unsafe-inline' https://connect.facebook.net",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: https://www.buscaimoveisbrasil.com.br https://pfcvtaxeseeldyzknjex.supabase.co",
+  "img-src 'self' data: https://www.buscaimoveisbrasil.com.br https://pfcvtaxeseeldyzknjex.supabase.co https://www.facebook.com",
   "font-src 'self'",
-  "connect-src 'self'",
+  "connect-src 'self' https://www.facebook.com https://connect.facebook.net",
   "frame-src https://maps.google.com https://www.google.com",
   "frame-ancestors 'none'",
   "object-src 'none'",

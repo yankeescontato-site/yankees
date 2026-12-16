@@ -11,6 +11,8 @@ export type Artigo = {
   categoria?: string | null;
   /** aaaa-mm-dd */
   data?: string | null;
+  /** última edição no Lapel (ISO) */
+  atualizado?: string | null;
 };
 
 export const artigos = dados as Artigo[];
