@@ -56,8 +56,8 @@ export default function Busca({ cidades, codigos = {} }: { cidades: string[]; co
           {FAIXAS.map(([nome], n) => <option key={nome} value={n}>{nome}</option>)}
         </select>
       </label>
-      <label className="busca-codigo"><span>{semCodigo ? "Código não encontrado" : "Já tem o código?"}</span>
-        <input value={codigo} onChange={(e) => { setCodigo(e.target.value); setSemCodigo(false); }} placeholder="Ex.: CDG039" inputMode="text" autoCapitalize="characters" aria-invalid={semCodigo} aria-label="Código do imóvel" />
+      <label className="busca-codigo"><span>{semCodigo ? "Não achado" : "Código"}</span>
+        <input value={codigo} onChange={(e) => { setCodigo(e.target.value); setSemCodigo(false); }} placeholder="CDG" inputMode="text" autoCapitalize="characters" aria-invalid={semCodigo} aria-label="Código do imóvel" />
       </label>
       <button className="btn btn-azul" type="submit">Buscar <Seta /></button>
     </form>
