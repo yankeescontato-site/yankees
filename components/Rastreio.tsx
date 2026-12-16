@@ -1,5 +1,5 @@
 "use client";
-// Medição: Pixel da Meta (se NEXT_PUBLIC_META_PIXEL_ID estiver na Vercel) e Vercel Analytics.
+// Medição: Pixel da Meta "Yankees Site Novo" (portfólio Yankees Negócios Imobiliarios) e Vercel Analytics.
 // Todo clique em link do WhatsApp vira o evento "Contact"; formulário enviado vira "Lead"
 // (ver components/FormLead.tsx). Sem o ID do Pixel nada da Meta é carregado.
 import Script from "next/script";
@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { Analytics } from "@vercel/analytics/next";
 
-const PIXEL = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+const PIXEL = process.env.NEXT_PUBLIC_META_PIXEL_ID || "759542762926603";
 
 type Fbq = (...args: unknown[]) => void;
 declare global {
