@@ -776,3 +776,10 @@ section:has(.depo-mapa) { overflow-x: clip; }
 .faq-en h3 { font-size: 18px; font-weight: 560; color: var(--azul); margin-bottom: 6px; }
 .faq-en p { font-size: 16px; line-height: 1.6; color: var(--texto-2); }
 .secao-papel .temporada .form-lead { background: #fff; }
+
+/* capa (computador e tablet): frase menor, em duas linhas, mais para cima, sobre a cidade;
+   o espaço embaixo dela mantém bandeiras e busca no mesmo lugar de antes */
+@media (min-width: 621px) {
+  .hero-in { padding-top: calc(110px + 10vh); }
+  .hero .hero-titulo { font-size: clamp(30px, 3vw, 46px); line-height: 1.08; max-width: 24ch; margin: 12px auto calc(14vh + 130px); }
+}
