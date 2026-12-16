@@ -1,5 +1,7 @@
 "use client";
-// Medição: Pixel da Meta "Yankees Site Novo" (portfólio Yankees Negócios Imobiliarios) e Vercel Analytics.
+// Medição: Pixel da Meta "Pixel Yankees site Lapel" (portfólio Yankees Imóveis, visível nas contas
+// Yankees Ads New, PROFOR, Klein da Palma e N1) e Vercel Analytics.
+// Antes (até 16/12/2026) era o "Yankees Site Novo" 759542762926603, do portfólio Yankees Negócios Imobiliarios.
 // Todo clique em link do WhatsApp vira o evento "Contact"; formulário enviado vira "Lead"
 // (ver components/FormLead.tsx). Sem o ID do Pixel nada da Meta é carregado.
 import Script from "next/script";
@@ -7,7 +9,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { Analytics } from "@vercel/analytics/next";
 
-const PIXEL = process.env.NEXT_PUBLIC_META_PIXEL_ID || "759542762926603";
+const PIXEL = process.env.NEXT_PUBLIC_META_PIXEL_ID || "4197072667257504";
 
 type Fbq = (...args: unknown[]) => void;
 declare global {
