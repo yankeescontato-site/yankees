@@ -2,7 +2,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Seta } from "./Icones";
-import { FAIXAS, STATUS, type Status } from "@/lib/base";
+import { FAIXAS, STATUS, ehAluguel, type Status } from "@/lib/base";
 
 // "CDG 006", "cdg6" e "6" levam todos ao mesmo imóvel
 const numero = (t: string) => t.replace(/\D/g, "").replace(/^0+/, "");
@@ -27,7 +27,7 @@ export default function Busca({ cidades, codigos = {} }: { cidades: string[]; co
     const q = new URLSearchParams();
     if (cidade) q.set("cidade", cidade);
     if (quartos) q.set("quartos", quartos);
-    if (faixa && status !== "aluguel") q.set("valor", faixa);
+    if (faixa && !ehAluguel(status)) q.set("valor", faixa);
     router.push(`${STATUS[status].rota}${q.size ? `?${q}` : ""}`);
   }
 
@@ -51,7 +51,7 @@ export default function Busca({ cidades, codigos = {} }: { cidades: string[]; co
         </select>
       </label>
       <label><span>Valor</span>
-        <select value={faixa} onChange={(e) => setFaixa(e.target.value)} disabled={status === "aluguel"}>
+        <select value={faixa} onChange={(e) => setFaixa(e.target.value)} disabled={ehAluguel(status)}>
           <option value="">Qualquer</option>
           {FAIXAS.map(([nome], n) => <option key={nome} value={n}>{nome}</option>)}
         </select>

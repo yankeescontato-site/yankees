@@ -9,7 +9,7 @@ const SITE = "https://www.yankeesitapema.com.br";
 export default function sitemap(): MetadataRoute.Sitemap {
   const fixas = ["/", "/blog", "/contato", "/quemsomos", ...Object.values(STATUS).map((s) => s.rota),
     "/imoveis-itapema-sc", "/imoveis-porto-belo-sc", "/imoveis-balneario-camboriu-sc",
-    ...Object.keys(BAIRROS).map((b) => `/${b}`), "/aluguel-temporada", "/privacidade", "/en"];
+    ...Object.keys(BAIRROS).map((b) => `/${b}`), "/privacidade", "/en"];
   return [
     ...fixas.map((p) => ({ url: `${SITE}${p}` })),
     ...imoveis.map((i) => ({ url: `${SITE}${urlImovel(i)}` })),

@@ -1,5 +1,8 @@
 // Tipos, textos e utilitários sem os dados: seguro para importar em componentes do navegador.
-export type Status = "pre-lancamento" | "lancamento" | "pronto" | "aluguel";
+export type Status = "pre-lancamento" | "lancamento" | "pronto" | "aluguel" | "temporada";
+
+/** Aluguel anual ou de temporada (o resto é venda). */
+export const ehAluguel = (s: Status) => s === "aluguel" || s === "temporada";
 
 export type Imovel = {
   id: string;
@@ -41,6 +44,8 @@ export const STATUS: Record<Status, { nome: string; plural: string; rota: string
   lancamento: { nome: "Lançamento", plural: "Lançamentos", rota: "/imoveis-lancamento", frase: "Na planta, com potencial de valorização até a entrega." },
   pronto: { nome: "Pronto", plural: "Prontos para morar", rota: "/imoveis-venda", frase: "Chaves na mão. Para morar ou alugar já." },
   aluguel: { nome: "Aluguel anual", plural: "Aluguel anual", rota: "/imoveis-aluguel-anual", frase: "Morar no litoral, sem precisar comprar agora." },
+  // Página própria (app/aluguel-temporada): lista estes imóveis e capta o pedido com as datas.
+  temporada: { nome: "Temporada", plural: "Aluguel de temporada", rota: "/aluguel-temporada", frase: "Apartamentos para as suas férias em Itapema." },
 };
 
 export const FAIXAS: [string, number, number][] = [
@@ -68,7 +73,7 @@ export function foto(url: string, tamanho = 1600) {
 export function preco(i: Pick<Imovel, "preco" | "status">) {
   if (!i.preco) return "Sob consulta";
   const v = i.preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
-  return i.status === "aluguel" ? `${v}/mês` : v;
+  return i.status === "aluguel" ? `${v}/mês` : i.status === "temporada" ? `${v}/diária` : v;
 }
 
 export const urlImovel = (i: Pick<Imovel, "id" | "slug">) => `/imovel/${i.id}/${i.slug}`;

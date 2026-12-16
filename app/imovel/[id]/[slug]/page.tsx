@@ -6,7 +6,7 @@ import FormLead from "@/components/FormLead";
 import { ehFichaAntiga, itensDaFicha, metaDescricao, resumoDoImovel } from "@/lib/descricao";
 import Galeria, { BotaoGaleria } from "@/components/Galeria";
 import { Seta, Whats } from "@/components/Icones";
-import { STATUS, buscarImovel, foto, imoveis, linkWhats, preco, similares, tituloBonito, urlImovel } from "@/lib/imoveis";
+import { STATUS, buscarImovel, ehAluguel, foto, imoveis, linkWhats, preco, similares, tituloBonito, urlImovel } from "@/lib/imoveis";
 
 type Props = { params: Promise<{ id: string; slug: string }> };
 
@@ -66,7 +66,7 @@ export default async function PaginaImovel({ params }: Props) {
         "@type": "Offer",
         price: i.preco,
         priceCurrency: "BRL",
-        businessFunction: i.status === "aluguel" ? "http://purl.org/goodrelations/v1#LeaseOut" : "http://purl.org/goodrelations/v1#Sell",
+        businessFunction: ehAluguel(i.status) ? "http://purl.org/goodrelations/v1#LeaseOut" : "http://purl.org/goodrelations/v1#Sell",
         availability: "https://schema.org/InStock",
         seller: { "@id": "https://www.yankeesitapema.com.br/#yankees" },
       },
@@ -142,7 +142,7 @@ export default async function PaginaImovel({ params }: Props) {
           {i.observacao && <p className="obs">{i.observacao}</p>}
           <a className="btn btn-whats" href={linkWhats(msg)} target="_blank" rel="noopener"><Whats /> Quero saber mais</a>
           <a className="btn btn-linha" href={linkWhats(`Olá! Gostaria de agendar uma visita (presencial ou por vídeo) ao ${nome}.`)} target="_blank" rel="noopener">Agendar visita <Seta /></a>
-          {i.status !== "aluguel" && <><hr />
+          {!ehAluguel(i.status) && <><hr />
           <FormLead
             tipo="tabela"
             imovel={i.id}

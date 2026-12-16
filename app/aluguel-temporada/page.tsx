@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
 import FormLead from "@/components/FormLead";
 import { Whats } from "@/components/Icones";
-import { linkWhats } from "@/lib/imoveis";
+import Listagem from "@/components/Listagem";
+import { STATUS, linkWhats, porStatus, resumo } from "@/lib/imoveis";
 
-// Temporada: a Yankees não publica os imóveis de temporada no site (mudam toda semana no verão),
-// então a página capta o pedido (datas e pessoas) e o corretor responde com as opções livres.
+// Temporada: lista os imóveis cadastrados no Lapel como "Aluguel de temporada" (preço = diária)
+// e capta o pedido (datas e pessoas), porque a disponibilidade muda toda semana no verão.
 export const metadata: Metadata = {
   title: "Aluguel de temporada em Itapema",
   description: "Apartamentos para alugar por temporada em Itapema e Meia Praia. Diga as datas e quantas pessoas e a Yankees envia as opções disponíveis no seu WhatsApp.",
@@ -20,6 +23,7 @@ const PASSOS = [
 const MSG = "Olá! Vim pelo site e procuro aluguel de temporada em Itapema. Datas: ";
 
 export default function Temporada() {
+  const lista = porStatus("temporada").map(resumo);
   return (
     <>
       <section className="topo-pagina">
@@ -27,8 +31,18 @@ export default function Temporada() {
           <span className="eyebrow sobe">Verão em Itapema</span>
           <h1 className="display sobe d1">Aluguel de <b>temporada</b></h1>
           <p className="lead sobe d2">Apartamentos em Meia Praia e região para as suas férias. Diga as datas e a gente manda o que está livre.</p>
+          <nav className="abas sobe d3" aria-label="Categorias">
+            {Object.values(STATUS).map((s) => (
+              <Link key={s.rota} href={s.rota} aria-current={s.rota === "/aluguel-temporada" ? "page" : undefined}>{s.plural}</Link>
+            ))}
+          </nav>
         </div>
       </section>
+      {lista.length > 0 && (
+        <Suspense>
+          <Listagem lista={lista} aluguel />
+        </Suspense>
+      )}
       <section className="secao" style={{ paddingTop: 56 }}>
         <div className="wrap temporada">
           <div>

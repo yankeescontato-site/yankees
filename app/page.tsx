@@ -32,7 +32,7 @@ const PILARES = [
 export default function Home() {
   const cidades = [...new Set(imoveis.map((i) => i.cidade).filter(Boolean))].sort() as string[];
   const codigos = Object.fromEntries(imoveis.filter((i) => i.referencia).map((i) => [i.referencia as string, urlImovel(i)]));
-  const capas: Record<Status, string> = {
+  const capas: Partial<Record<Status, string>> = {
     "pre-lancamento": destaques("pre-lancamento", 1)[0]?.fotosOrigem[0],
     lancamento: destaques("lancamento", 1)[0]?.fotosOrigem[0],
     pronto: destaques("pronto", 1)[0]?.fotosOrigem[0],
@@ -83,7 +83,7 @@ export default function Home() {
 
       <section className="wrap" id="momentos" aria-label="Escolha o momento do seu imóvel">
         <div className="categorias rv">
-        {(Object.keys(STATUS) as Status[]).map((s) => (
+        {(Object.keys(STATUS) as Status[]).filter((s) => s !== "temporada").map((s) => (
           <Link key={s} href={STATUS[s].rota} className="categoria">
             {capas[s] && <img src={foto(capas[s], 640)} alt="" loading="lazy" />}
             <div>
