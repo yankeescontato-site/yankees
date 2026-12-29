@@ -678,6 +678,8 @@ section:has(.depo-mapa) { overflow-x: clip; }
 .guia-isca { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .guia-aceite { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.45; color: var(--texto-2); cursor: pointer; }
 .guia-aceite input { width: 18px; height: 18px; margin-top: 1px; flex: none; accent-color: var(--azul); }
+.guia-aviso { font-size: 13px; line-height: 1.45; color: var(--texto-2); }
+.guia-aviso a { color: var(--azul); text-decoration: underline; }
 .guia-erro { font-size: 14px; color: #b3261e; font-weight: 500; }
 .guia-btn { width: 100%; justify-content: center; height: 54px; font-size: 17px; }
 .guia-btn:disabled { opacity: .6; cursor: wait; }

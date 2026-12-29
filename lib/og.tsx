@@ -19,7 +19,7 @@ const AZUL = "#001E7F";
 const CINZA = "#8D8D8D";
 
 /** Foto de Itapema com o nome Yankees: capa padrão do site. */
-export function imagemPadrao(titulo = "Imóveis em Itapema, Porto Belo e Balneário Camboriú", apoio = "Há 13 anos conectando clientes de mais de 15 países ao litoral catarinense") {
+export function imagemPadrao(titulo = "Imóveis em Itapema, Porto Belo e Balneário Camboriú", apoio = "Há 14 anos conectando clientes de mais de 15 países ao litoral catarinense") {
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", fontFamily: "Inter" }}>

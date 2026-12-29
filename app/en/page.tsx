@@ -9,7 +9,7 @@ import { CELULAR, destaques, linkWhats } from "@/lib/imoveis";
 // os anúncios dos imóveis continuam em português, e o atendimento é em inglês pelo WhatsApp.
 export const metadata: Metadata = {
   title: { absolute: "Yankees Real Estate · Buy Property in Itapema, Brazil from Abroad" },
-  description: "Beachfront apartments, new developments and pre-launches in Itapema, Porto Belo and Balneário Camboriú, Brazil. 13 years helping buyers from the US and 15+ countries buy remotely, with English-speaking brokers.",
+  description: "Beachfront apartments, new developments and pre-launches in Itapema, Porto Belo and Balneário Camboriú, Brazil. 14 years helping buyers from the US and 15+ countries buy remotely, with English-speaking brokers.",
   alternates: { canonical: "/en", languages: { "pt-BR": "/", en: "/en" } },
   openGraph: { locale: "en_US", title: "Buy property in Itapema, Brazil, from wherever you live" },
 };
@@ -36,7 +36,7 @@ export default function English() {
         <div className="wrap">
           <span className="eyebrow sobe">Itapema · Porto Belo · Balneário Camboriú · Brazil</span>
           <h1 className="display sobe d1">Your beach home in Brazil, <b>bought from wherever you live.</b></h1>
-          <p className="lead sobe d2">For 13 years, Yankees has helped buyers from the US and 15+ countries find and buy property on the Santa Catarina coast. English, Spanish and Portuguese spoken.</p>
+          <p className="lead sobe d2">For 14 years, Yankees has helped buyers from the US and 15+ countries find and buy property on the Santa Catarina coast. English, Spanish and Portuguese spoken.</p>
           <div className="cta-acoes sobe d3" style={{ marginTop: 28, justifyContent: "center" }}>
             <a className="btn btn-whats" href={linkWhats(MSG)} target="_blank" rel="noopener"><Whats /> WhatsApp {CELULAR.replace(/^\(47\) /, "+55 47 ")}</a>
           </div>

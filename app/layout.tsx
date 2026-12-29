@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.yankeesitapema.com.br"),
   title: { default: "Yankees Negócios Imobiliários · Imóveis em Itapema, Porto Belo e BC", template: "%s · Yankees Itapema" },
   description:
-    "Curadoria de apartamentos de alto padrão, lançamentos e pré-lançamentos em Itapema, Porto Belo e Balneário Camboriú. Há 13 anos atendendo clientes do Brasil e de mais de 15 países.",
+    "Curadoria de apartamentos de alto padrão, lançamentos e pré-lançamentos em Itapema, Porto Belo e Balneário Camboriú. Há 14 anos atendendo clientes do Brasil e de mais de 15 países.",
   openGraph: { type: "website", locale: "pt_BR", siteName: "Yankees Itapema" },
   twitter: { card: "summary_large_image" },
 };

@@ -55,7 +55,7 @@ export default function Home() {
           <span className="eyebrow sobe d1">Itapema · Porto Belo · Balneário Camboriú</span>
           <h1 className="display hero-titulo sobe d1">Imóveis no litoral catarinense, <b>de onde você estiver.</b></h1>
           <div className="hero-rodape sobe d2">
-            <p>Há 13 anos conectamos clientes do Brasil e de mais de 15 países aos melhores endereços do litoral catarinense.</p>
+            <p>Há 14 anos conectamos clientes do Brasil e de mais de 15 países aos melhores endereços do litoral catarinense.</p>
             <ul className="bandeiras" aria-label="Países de clientes Yankees">
               {BANDEIRAS.map(([cod, nome]) => (
                 <li key={cod}><img src={`/brand/bandeiras/${cod}.svg`} alt={nome} title={nome} /></li>
@@ -106,7 +106,7 @@ export default function Home() {
             <p className="lead">Quem compra no litoral catarinense nem sempre mora aqui. Por isso a Yankees cuida de tudo à distância: escolha, negociação, documentação e entrega, com a mesma atenção de quem está na sala ao lado.</p>
           </div>
           <div className="numeros rv">
-            <div><strong className="num">13</strong><span>anos de mercado</span></div>
+            <div><strong className="num">14</strong><span>anos de mercado</span></div>
             <div><strong className="num">15+</strong><span>países atendidos</span></div>
             <div><strong className="num">{imoveis.length}</strong><span>imóveis na curadoria</span></div>
             <div><strong className="num">3</strong><span>cidades no litoral</span></div>

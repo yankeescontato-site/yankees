@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import FormGuia from "@/components/FormGuia";
 
-// Página do QR code do flyer de rua: cadastro (nome, WhatsApp, cidade) → lead no Lapel → download do guia.
+// Página do QR code do flyer de rua: cadastro (nome e WhatsApp) → lead no Lapel → download do guia.
 // O guia entra em public/guia/como-investir.pdf. Sem o arquivo, a página promete o envio pelo WhatsApp.
 const ARQUIVO = "/guia/como-investir.pdf";
 const temPdf = existsSync(join(process.cwd(), "public", ARQUIVO));
@@ -33,7 +33,7 @@ export default function Guia() {
             Como <b>investir</b> em imóveis no litoral.
           </h1>
           <p className="lead sobe d2">
-            O guia que o diretor da Yankees preparou a partir de 13 anos vendendo imóveis em Itapema, Porto Belo e Balneário Camboriú.
+            O guia que o diretor da Yankees preparou a partir de 14 anos vendendo imóveis em Itapema, Porto Belo e Balneário Camboriú.
           </p>
         </div>
         <div className="guia-form sobe d2">

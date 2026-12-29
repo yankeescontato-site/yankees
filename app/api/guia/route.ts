@@ -19,12 +19,9 @@ export async function POST(request: Request) {
   if (limpa(body.site, 200)) return NextResponse.json({ ok: true });
 
   const nome = limpa(body.nome, 120);
-  const cidade = limpa(body.cidade, 120);
   const fone = telefone(limpa(body.whatsapp, 40));
   if (nome.length < 2) return NextResponse.json({ erro: "Digite seu nome." }, { status: 422 });
   if (!fone) return NextResponse.json({ erro: "Confira o WhatsApp com DDD." }, { status: 422 });
-  if (cidade.length < 2) return NextResponse.json({ erro: "Digite a cidade onde você mora." }, { status: 422 });
-  if (body.aceite !== true) return NextResponse.json({ erro: "Marque a autorização de contato." }, { status: 422 });
 
   const destino = process.env.LAPEL_GUIA_WEBHOOK;
   if (!destino) {
@@ -34,8 +31,7 @@ export async function POST(request: Request) {
 
   const mensagem = [
     "Pediu o guia de como investir (flyer).",
-    `Cidade onde mora: ${cidade}`,
-    "Autorizou contato da Yankees (LGPD).",
+    "Avisado no formulário de que a Yankees pode chamar no WhatsApp.",
     ...utms(body),
   ].join("\n");
 

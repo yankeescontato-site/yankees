@@ -56,7 +56,7 @@ export default async function PaginaArtigo({ params }: Props) {
           {meta && <span className="artigo-meta sobe d2">{meta}</span>}
           <div className="artigo-autor sobe d2">
             <img src="/brand/coroa-branca.svg" alt="" />
-            <span><b>Equipe Yankees</b>Corretores em Itapema há 13 anos · CRECI 4977-J</span>
+            <span><b>Equipe Yankees</b>Corretores em Itapema há 14 anos · CRECI 4977-J</span>
           </div>
         </div>
       </section>

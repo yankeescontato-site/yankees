@@ -64,7 +64,7 @@ export default function Obrigado() {
               <dl>
                 <div><dt>Status</dt><dd>Em andamento</dd></div>
                 <div><dt>Idiomas</dt><dd>PT · EN · ES</dd></div>
-                <div><dt>Experiência</dt><dd>13 anos · 15+ países</dd></div>
+                <div><dt>Experiência</dt><dd>14 anos · 15+ países</dd></div>
               </dl>
             </aside>
           </div>

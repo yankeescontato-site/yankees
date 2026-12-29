@@ -35,8 +35,6 @@ export default function FormGuia({ pdf }: Props) {
         body: JSON.stringify({
           nome: f.get("nome"),
           whatsapp: f.get("whatsapp"),
-          cidade: f.get("cidade"),
-          aceite: f.get("aceite") === "on",
           site: f.get("site"),
           utm_source: utm.utm_source,
           utm_medium: utm.utm_medium,
@@ -103,19 +101,12 @@ export default function FormGuia({ pdf }: Props) {
           onChange={(e) => (e.currentTarget.value = mascara(e.currentTarget.value))}
         />
       </label>
-      <label className="guia-campo">
-        <span>Cidade onde mora</span>
-        <input name="cidade" autoComplete="address-level2" required minLength={2} maxLength={120} placeholder="Ex.: Blumenau" />
-      </label>
       <input className="guia-isca" name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-      <label className="guia-aceite">
-        <input type="checkbox" name="aceite" required aria-label="Autorizo a Yankees a falar comigo pelo WhatsApp" />
-        <span>Autorizo a Yankees a falar comigo pelo WhatsApp. Meus dados não serão passados a terceiros (<Link href="/privacidade">política de privacidade</Link>).</span>
-      </label>
       {erro && <p className="guia-erro" role="alert">{erro}</p>}
       <button className="btn btn-azul guia-btn" type="submit" disabled={estado === "enviando"}>
         {estado === "enviando" ? "Enviando…" : <>Quero o guia <Seta /></>}
       </button>
+      <p className="guia-aviso">Ao pedir o guia, a Yankees pode falar com você pelo WhatsApp. <Link href="/privacidade">Política de privacidade</Link></p>
     </form>
   );
 }
