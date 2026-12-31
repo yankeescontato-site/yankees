@@ -10,6 +10,7 @@ const CSP = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https://www.buscaimoveisbrasil.com.br https://pfcvtaxeseeldyzknjex.supabase.co https://www.facebook.com",
   "font-src 'self'",
+  "media-src 'self' https://pfcvtaxeseeldyzknjex.supabase.co",
   "connect-src 'self' https://www.facebook.com https://connect.facebook.net",
   "frame-src https://maps.google.com https://www.google.com",
   "frame-ancestors 'none'",

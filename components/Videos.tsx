@@ -6,7 +6,9 @@ import { linkWhats } from "@/lib/base";
 export type Video = { id: string; titulo: string };
 
 // Reels da Yankees em cards verticais; o clique abre o vídeo em tela cheia, com som, sem sair do site.
-// Os arquivos ficam em /public/videos/<id>.mp4 (720p leve) e <id>.webp (capa).
+// A capa fica em /public/videos/<id>.webp; o vídeo (720p leve) fica no Supabase (bucket site-videos),
+// fora do pacote do site, para cada publicação na Vercel não levar 39 MB de vídeo junto.
+const VIDEOS_URL = "https://pfcvtaxeseeldyzknjex.supabase.co/storage/v1/object/public/site-videos";
 export default function Videos({ lista }: { lista: Video[] }) {
   const [atual, setAtual] = useState<number | null>(null);
   const passo = useCallback((d: number) => setAtual((a) => (a == null ? a : (a + d + lista.length) % lista.length)), [lista.length]);
@@ -41,7 +43,7 @@ export default function Videos({ lista }: { lista: Video[] }) {
         <div className="video-modal" role="dialog" aria-label={v.titulo} onClick={(e) => e.target === e.currentTarget && setAtual(null)}>
           <button className="video-fechar" onClick={() => setAtual(null)} aria-label="Fechar">×</button>
           <div className="video-palco">
-            <video key={v.id} src={`/videos/${v.id}.mp4`} poster={`/videos/${v.id}.webp`} controls autoPlay playsInline preload="auto" />
+            <video key={v.id} src={`${VIDEOS_URL}/${v.id}.mp4`} poster={`/videos/${v.id}.webp`} controls autoPlay playsInline preload="auto" />
             <button className="video-nav ant" onClick={() => passo(-1)} aria-label="Vídeo anterior">‹</button>
             <button className="video-nav prox" onClick={() => passo(1)} aria-label="Próximo vídeo">›</button>
           </div>
